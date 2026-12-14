@@ -1,0 +1,59 @@
+/*
+ * 语义 tokens 起点。示例值不是审美建议；请用你的题材/品牌决定替换。
+ * 把关键对比对写入 tokens/contrast.json，并用 node 03-工具/01-对比度检查.mjs --file 检查。
+ */
+
+:root {
+  /* surface & text */
+  --color-surface: #f6f3ec;
+  --color-surface-muted: #e8e2d6;
+  --color-surface-inverse: #161615;
+  --color-text: #1b1b18;
+  --color-text-muted: #5c5a53;
+  --color-text-inverse: #f7f4ed;
+
+  /* action & feedback */
+  --color-accent: #9d2f22;
+  --color-accent-text: #fffaf3;
+  --color-border: #cfc7b8;
+  --color-focus: #1b1b18;
+  --color-success: #2f6b45;
+  --color-warning: #8a5a12;
+  --color-error: #a1241b;
+
+  /* type */
+  --font-display: "Songti SC", "Noto Serif SC", Georgia, serif;
+  --font-body: "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2.25rem, 5vw, 4rem);
+
+  /* space & shape */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

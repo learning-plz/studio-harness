@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="声音的形状：校园声音艺术展，2026.12.20—2027.01.08，设计学院一楼展厅。">
+  <title>声音的形状｜校园声音艺术展</title>
+  <style>
+    :root {
+      --paper: #eeeeE8;
+      --ink: #141413;
+      --muted: #5b5a53;
+      --blue: #1f3bff;
+      --blue-ink: #ffffff;
+      --line: color-mix(in srgb, var(--ink) 22%, transparent);
+      --font-display: "Songti SC", "STSong", "Noto Serif SC", serif;
+      --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: Menlo, "SFMono-Regular", Consolas, monospace;
+      --pad: clamp(20px, 4vw, 56px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -100px;
+      z-index: 20;
+      padding: 10px 14px;
+      background: var(--blue);
+      color: var(--blue-ink);
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .site-head {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 28px;
+      align-items: baseline;
+      padding: 18px var(--pad);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .site-head .mark { font-family: var(--font-display); font-size: 20px; letter-spacing: 0; text-transform: none; font-weight: 700; }
+    .site-head .mid { color: var(--muted); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 7.2fr) minmax(260px, 4.8fr);
+      column-gap: clamp(24px, 4vw, 64px);
+      padding: clamp(44px, 6vw, 80px) var(--pad) 0;
+    }
+    .hero-copy { min-width: 0; }
+    .eyebrow {
+      margin: 0 0 22px;
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(64px, 12.5vw, 190px);
+      line-height: 0.9;
+      letter-spacing: -0.065em;
+    }
+    h1 span { display: block; }
+    h1 .indent { padding-left: 0.36em; }
+    .lead {
+      max-width: 25em;
+      margin: clamp(28px, 4vw, 52px) 0 0;
+      font-size: clamp(17px, 1.5vw, 21px);
+      line-height: 1.75;
+    }
+    .hero-visual { display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; }
+    .ring-figure { position: relative; width: min(100%, 520px); margin-left: auto; aspect-ratio: 1; }
+    .ring-figure svg { display: block; width: 100%; height: 100%; color: var(--blue); }
+    .ring-mark {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      display: grid;
+      place-items: center;
+      width: 21%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--blue-ink);
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 54px);
+      line-height: 1;
+    }
+    .figure-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-align: right;
+    }
+
+    .hero-meta {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 24px;
+      margin: clamp(36px, 5vw, 64px) 0 0;
+      padding: 22px 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .hero-meta div { min-width: 0; }
+    .hero-meta dt {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .hero-meta dd { margin: 0; font-size: 15px; }
+
+    .wave-strip {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 76px;
+      margin-top: 36px;
+      padding: 0;
+      list-style: none;
+    }
+    .wave-strip li {
+      flex: 1;
+      min-width: 0;
+      height: calc(var(--h) * 1%);
+      background: var(--blue);
+    }
+    .wave-caption {
+      grid-column: 1 / -1;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    main > section:not(.hero) { padding: clamp(64px, 9vw, 136px) var(--pad) 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(36px, 6vw, 80px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .works-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(6, auto);
+      grid-auto-flow: column;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .works-list li {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      gap: 14px;
+      align-items: baseline;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .works-list li:nth-child(-n + 6) { padding-right: 32px; }
+    .works-list li:nth-child(n + 7) { padding-left: 32px; border-left: 1px solid var(--line); }
+    .works-list .num {
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    .works-list .dur { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+
+    .workshop {
+      margin: clamp(64px, 9vw, 136px) var(--pad) 0;
+      padding: clamp(28px, 5vw, 64px);
+      background: var(--blue);
+      color: var(--blue-ink);
+    }
+    .workshop .eyebrow { color: var(--blue-ink); margin-bottom: 18px; }
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: minmax(120px, 0.6fr) minmax(0, 2.2fr) minmax(0, 1fr);
+      gap: clamp(20px, 4vw, 56px);
+      align-items: start;
+    }
+    .workshop-date {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: clamp(34px, 5vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+    .workshop h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.6vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+    .workshop .meta { margin: 26px 0 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.03em; }
+    .workshop .note { margin: 0; font-size: 15px; line-height: 1.8; }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
+      gap: 24px;
+      margin-top: 26px;
+    }
+    .visit-grid dt {
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .visit-grid dd { margin: 0; font-size: 16px; }
+    .visit-grid .free { color: var(--blue); font-family: var(--font-display); font-size: clamp(28px, 3vw, 44px); line-height: 1.05; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: clamp(64px, 9vw, 136px);
+      padding: 20px var(--pad) 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 1000px) {
+      .hero { display: flex; flex-direction: column; }
+      .hero-copy { order: 1; }
+      .hero-meta { order: 2; }
+      .hero-visual { order: 3; margin-top: 44px; }
+      .wave-strip, .wave-caption { order: 2; }
+      .ring-figure { width: min(76vw, 460px); margin: 0 auto; }
+      .figure-note { text-align: center; }
+      .visit-grid { grid-template-columns: 1fr 1fr; }
+      .workshop-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .site-head { grid-template-columns: 1fr auto; gap: 16px; }
+      .site-head .mid { display: none; }
+      h1 { font-size: clamp(72px, 21vw, 128px); }
+      .hero-meta { grid-template-columns: 1fr 1fr; }
+      .works-list { grid-template-columns: 1fr; }
+      .works-list { grid-template-rows: none; grid-auto-flow: row; }
+      .works-list li:nth-child(-n + 6) { padding-right: 0; }
+      .works-list li:nth-child(n + 7) { padding-left: 0; border-left: 0; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .section-head p { white-space: normal; }
+      .visit-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 6px; }
+    }
+    @media (max-width: 460px) {
+      .hero-meta { grid-template-columns: 1fr; gap: 16px; }
+      .wave-strip { gap: 6px; height: 56px; }
+      .wave-caption { font-size: 11px; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .workshop { margin-left: 12px; margin-right: 12px; }
+    }
+    @media (max-width: 340px) {
+      .site-head { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-head">
+    <div class="mark">声音研究所</div>
+    <div class="mid">校园声音艺术展</div>
+    <div>2026.12.20 — 2027.01.08</div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">Sound, shaped / Exhibition 01</p>
+        <h1 id="title"><span>声音</span><span class="indent">的形状</span></h1>
+        <p class="lead">十二件作品，记录这所学校里被忽略的声音。</p>
+      </div>
+      <div class="hero-visual">
+        <div class="ring-figure">
+          <svg viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="260" cy="260" r="36" />
+              <circle cx="260" cy="260" r="82" />
+              <circle cx="260" cy="260" r="134" stroke-dasharray="4 8" stroke-width="1" />
+              <circle cx="260" cy="260" r="190" />
+              <circle cx="260" cy="260" r="244" stroke-dasharray="1 10" stroke-width="1" />
+              <line x1="260" y1="8" x2="260" y2="512" stroke-dasharray="2 12" stroke-width="0.8" />
+              <line x1="8" y1="260" x2="512" y2="260" stroke-dasharray="2 12" stroke-width="0.8" />
+            </g>
+            <g stroke="currentColor" stroke-width="1.2">
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(0 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(30 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(60 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(90 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(120 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(150 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(180 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(210 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(240 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(270 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(300 260 260)" />
+              <line x1="260" y1="9" x2="260" y2="23" transform="rotate(330 260 260)" />
+            </g>
+          </svg>
+          <span class="ring-mark" aria-hidden="true">听</span>
+        </div>
+        <p class="figure-note">12 组声音 / 3 个现场装置</p>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>展期</dt><dd>2026.12.20 — 2027.01.08</dd></div>
+        <div><dt>时间</dt><dd>10:00–18:00，周一闭馆</dd></div>
+        <div><dt>地点</dt><dd>设计学院一楼展厅</dd></div>
+        <div><dt>入场</dt><dd>免费</dd></div>
+      </dl>
+      <ul class="wave-strip" aria-hidden="true">
+        <li style="--h: 28"></li>
+        <li style="--h: 72"></li>
+        <li style="--h: 46"></li>
+        <li style="--h: 92"></li>
+        <li style="--h: 54"></li>
+        <li style="--h: 80"></li>
+        <li style="--h: 24"></li>
+        <li style="--h: 64"></li>
+        <li style="--h: 100"></li>
+        <li style="--h: 38"></li>
+        <li style="--h: 84"></li>
+        <li style="--h: 52"></li>
+      </ul>
+      <p class="wave-caption">12 works / 12 sounds / recorded on campus</p>
+    </section>
+
+    <section id="works" aria-labelledby="works-title">
+      <div class="section-head">
+        <h2 id="works-title">作品目录</h2>
+        <p>12 works / 2026</p>
+      </div>
+      <ol class="works-list">
+        <li><span class="num">01</span><span class="name">雨打铁皮</span><span class="dur">5′12″</span></li>
+        <li><span class="num">02</span><span class="name">食堂倒计时</span><span class="dur">3′40″</span></li>
+        <li><span class="num">03</span><span class="name">图书馆闭馆音乐</span><span class="dur">4′05″</span></li>
+        <li><span class="num">04</span><span class="name">走廊尽头的自动门</span><span class="dur">2′18″</span></li>
+        <li><span class="num">05</span><span class="name">植物园的雨</span><span class="dur">6′00″</span></li>
+        <li><span class="num">06</span><span class="name">单车棚的铁皮顶</span><span class="dur">3′33″</span></li>
+        <li><span class="num">07</span><span class="name">教室风扇</span><span class="dur">4′44″</span></li>
+        <li><span class="num">08</span><span class="name">水房的滴漏</span><span class="dur">2′02″</span></li>
+        <li><span class="num">09</span><span class="name">操场广播</span><span class="dur">5′05″</span></li>
+        <li><span class="num">10</span><span class="name">复印机卡纸</span><span class="dur">1′11″</span></li>
+        <li><span class="num">11</span><span class="name">电梯到达</span><span class="dur">0′40″</span></li>
+        <li><span class="num">12</span><span class="name">深夜路由器</span><span class="dur">3′20″</span></li>
+      </ol>
+    </section>
+
+    <section class="workshop" id="workshop" aria-labelledby="workshop-title">
+      <p class="eyebrow">Workshop / 工作坊</p>
+      <div class="workshop-grid">
+        <p class="workshop-date">12.27</p>
+        <div>
+          <h2 id="workshop-title">把你的一天录成 30 秒</h2>
+          <p class="meta">14:00–16:00 / 设计学院一楼展厅 / 限额 20 人</p>
+        </div>
+        <p class="note">带上你的手机和一副耳机。不需要任何录音经验。现场报名，免费参加。</p>
+      </div>
+    </section>
+
+    <section id="visit" aria-labelledby="visit-title">
+      <div class="section-head">
+        <h2 id="visit-title">参观信息</h2>
+        <p>Visit / free entry</p>
+      </div>
+      <dl class="visit-grid">
+        <div><dt>展期</dt><dd>2026.12.20 — 2027.01.08</dd></div>
+        <div><dt>开放时间</dt><dd>10:00–18:00（周一闭馆）</dd></div>
+        <div><dt>地点</dt><dd>设计学院一楼展厅</dd></div>
+        <div><dt>入场</dt><dd class="free">免费</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <span>声音研究所 · 校园声音艺术展</span>
+    <span>免费入场 / 10:00–18:00 / 周一闭馆</span>
+  </footer>
+</body>
+</html>
